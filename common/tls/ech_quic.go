@@ -69,3 +69,7 @@ func (s *ECHClientConfig) createHTTP3Transport(quicConnPtr **quic.Conn, quicConf
 }
 
 var _ qtls.Config = (*ECHClientConfig)(nil)
+
+func (s *ECHClientConfig) STDConfigContext(ctx context.Context) (*STDConfig, error) {
+	return s.fetchSTDConfig(ctx)
+}

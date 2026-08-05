@@ -281,3 +281,7 @@ func UnmarshalECHKeys(raw []byte) ([]tls.EncryptedClientHelloKey, error) {
 	}
 	return keys, nil
 }
+
+func (s *ECHClientConfig) configureSnellECH() {
+	s.ECHCapableConfig.(snellECHClientConfig).configureSnellECH()
+}
