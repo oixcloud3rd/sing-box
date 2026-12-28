@@ -91,7 +91,13 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 		if options.Transport != nil && len(tlsOptions.ALPN) == 0 {
 			tlsOptions.ALPN = []string{"snell-ech/1"}
 		}
-		tlsConfig, err := tls.NewClient(ctx, logger, options.Server, tlsOptions)
+		tlsConfig, err := tls.NewClientWithOptions(tls.ClientOptions{
+			Context:        ctx,
+			Logger:         logger,
+			ServerAddress:  options.Server,
+			Options:        tlsOptions,
+			DomainResolver: options.DomainResolver,
+		})
 		if err != nil {
 			return nil, E.Cause(err, "create Snell ECH-TLS client")
 		}

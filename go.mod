@@ -79,7 +79,7 @@ require (
 	howett.net/plist v1.0.1
 )
 
-replace github.com/sagernet/sing-snell => github.com/oixcloud3rd/sing-snell v0.0.0-20260919065743-e4148a9db725
+replace github.com/sagernet/sing-snell => github.com/oixcloud3rd/sing-snell v0.0.0-20261228060041-7744dd3e2a32
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect

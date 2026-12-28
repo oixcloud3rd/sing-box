@@ -74,7 +74,13 @@ func newHTTP3Dialer(ctx context.Context, logger log.ContextLogger, dialer N.Dial
 	tlsOptions.SpoofMethod = ""
 	tlsOptions.KernelTx = false
 	tlsOptions.KernelRx = false
-	tlsConfig, err := tls.NewClient(ctx, logger, options.Server, tlsOptions)
+	tlsConfig, err := tls.NewClientWithOptions(tls.ClientOptions{
+		Context:        ctx,
+		Logger:         logger,
+		ServerAddress:  options.Server,
+		Options:        tlsOptions,
+		DomainResolver: options.DomainResolver,
+	})
 	if err != nil {
 		return nil, E.Cause(err, "create Snell HTTP/3 TLS client")
 	}
